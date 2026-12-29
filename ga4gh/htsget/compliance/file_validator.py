@@ -123,7 +123,7 @@ class FileValidator(object):
         s = []
         viewer_output = ""
 
-        if "bcf" in fp:
+        if fp.endswith((c.EXTENSION_BCF, c.EXTENSION_VCF, ".vcf")):
             viewer_output = os.popen("bcftools view " + fp).readlines()
         else:
             viewer_output = os.popen("samtools view " + fp).readlines()
